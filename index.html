@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Wedding</title>
+  <style>
+    :root {
+      --primary: #d4a373;
+      --secondary: #faedcd;
+      --accent: #ccd5ae;
+      --dark: #333;
+      --light: #fff;
+    }
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      background-color: var(--secondary);
+      color: var(--dark);
+    }
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--accent);
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+    header p {
+      margin: 0.5rem 0 0;
+      font-size: 1.2rem;
+    }
+    section {
+      padding: 2rem 1rem;
+      max-width: 800px;
+      margin: auto;
+    }
+    .countdown {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .gallery img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .rsvp {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .rsvp a {
+      background: var(--primary);
+      color: var(--light);
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kyle & Olivia</h1>
+    <p>We're getting married!</p>
+    <div class="countdown" id="countdown"></div>
+  </header>
+  <section>
+    <h2>Our Story</h2>
+    <p>Welcome to our wedding website! We can’t wait to celebrate our special day with you. Here you’ll find all the details you need.</p>
+  </section>
+  <section class="gallery">
+    <h2>Gallery</h2>
+    <img src="https://placehold.co/600x400" alt="Couple photo 1" />
+    <img src="https://placehold.co/600x400" alt="Couple photo 2" />
+  </section>
+  <section class="rsvp">
+    <h2>RSVP</h2>
+    <p>Please let us know if you’ll be joining us.</p>
+    <a href="mailto:your-email@example.com?subject=Wedding RSVP">RSVP via Email</a>
+  </section>
+
+  <script>
+    const countdown = document.getElementById('countdown');
+    const weddingDate = new Date('2025-12-31T00:00:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = weddingDate - now;
+      if (diff <= 0) {
+        countdown.textContent = "It's our wedding day!";
+        return;
+      }
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const minutes = Math.floor((diff / (1000*60)) % 60);
+      countdown.textContent = `${days} days, ${hours} hours, ${minutes} minutes to go`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
